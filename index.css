@@ -1,0 +1,148 @@
+# AttendIQ — RFID Employee Attendance Dashboard
+
+> A production-grade SaaS dashboard for RFID-based employee attendance management.
+> Built with React, Firebase Realtime Database, Tailwind CSS, and Recharts.
+
+---
+
+## ✨ Features
+
+- **Real-time attendance tracking** via Firebase Realtime DB listeners
+- **RFID scan approval workflow** — approve or reject unrecognized scans
+- **Analytics dashboard** — trends, late arrivals, weekday breakdown, radar
+- **Employee management** — add, delete, search, filter
+- **Attendance history** per employee with timeline view
+- **Toast notifications** — success/error/warning/info
+- **Skeleton loading** — no spinners, polished shimmer effects
+- **Firebase Auth** — email/password login with protected routes
+- **Demo mode** — works fully without Firebase configured
+
+---
+
+## 🗂 Project Structure
+
+```
+src/
+├── components/
+│   ├── layout/
+│   │   ├── Layout.jsx       # Main shell (sidebar + topbar)
+│   │   ├── Sidebar.jsx      # Collapsible navigation sidebar
+│   │   └── Topbar.jsx       # Search, date, profile dropdown
+│   └── ui/
+│       ├── Avatar.jsx       # Initials avatar with consistent colors
+│       ├── ChartCard.jsx    # Chart wrapper card
+│       ├── Modal.jsx        # Reusable modal dialog
+│       ├── SkeletonLoader.jsx  # Shimmer skeleton variants
+│       ├── StatCard.jsx     # KPI stat card with trend
+│       └── StatusBadge.jsx  # Present/Absent/Late/Pending badge
+├── context/
+│   ├── AuthContext.jsx      # Firebase auth provider
+│   └── ToastContext.jsx     # Toast notification system
+├── data/
+│   └── mockData.js          # Demo data (replace with Firebase)
+├── firebase/
+│   └── config.js            # ← Add your Firebase credentials here
+├── pages/
+│   ├── Login.jsx            # Auth login page
+│   ├── Dashboard.jsx        # Main overview with stats + charts
+│   ├── Employees.jsx        # Employee list with add/delete
+│   ├── Pending.jsx          # RFID scan approvals
+│   ├── Analytics.jsx        # Charts and insights
+│   ├── History.jsx          # Per-employee attendance log
+│   └── Settings.jsx         # System configuration
+├── App.jsx                  # Root + router
+├── index.js                 # Entry point
+└── index.css                # Global styles + Tailwind
+```
+
+---
+
+## 🚀 Quick Start
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure Firebase (optional — demo mode works without it)
+
+Edit `src/firebase/config.js` and replace the placeholder values:
+
+```js
+const firebaseConfig = {
+  apiKey:            "YOUR_API_KEY",
+  authDomain:        "YOUR_PROJECT.firebaseapp.com",
+  databaseURL:       "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId:         "YOUR_PROJECT",
+  storageBucket:     "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId:             "YOUR_APP_ID",
+};
+```
+
+### 3. Run the app
+
+```bash
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 🔥 Firebase Database Schema
+
+```
+/employees/{empId}
+  name:   "Sarah Chen"
+  role:   "Engineering Lead"
+  uid:    "RFID-A1B2"
+  email:  "sarah@company.com"
+  status: "active"
+
+/attendance/{YYYY-MM-DD}/{empId}
+  empId:    "EMP001"
+  checkIn:  "08:47"
+  checkOut: "17:30"
+  status:   "present"   ← computed: "present" | "late" | "absent"
+
+/pending/{scanId}
+  uid:       "RFID-X1Y2Z3"
+  scannedAt: "2025-04-02T07:33:00"
+  device:    "Main Entrance — Reader 01"
+  location:  "HQ Building A"
+```
+
+---
+
+## 📦 Dependencies
+
+| Package          | Purpose                          |
+|-----------------|----------------------------------|
+| react            | UI framework                     |
+| react-router-dom | Client-side routing              |
+| firebase         | Auth + Realtime Database         |
+| recharts         | Charts (area, bar, pie, radar)   |
+| tailwindcss      | Utility-first CSS                |
+| lucide-react     | Icon set                         |
+| date-fns         | Date formatting + manipulation   |
+
+---
+
+## 🎨 Design System
+
+- **Fonts**: Bricolage Grotesque (headings) + Plus Jakarta Sans (body) + JetBrains Mono (code)
+- **Primary**: `#2563eb` (Blue-600)
+- **Background**: `#f1f5f9` (Slate-50)
+- **Sidebar**: `#0a0f1e` (Navy-900)
+- **Cards**: White with `shadow-card`
+- **Spacing**: 8px grid throughout
+
+---
+
+## 🔐 Auth Notes
+
+- Login page at `/login`
+- All other routes are protected
+- **Demo mode**: If Firebase API key is invalid, the app enters demo mode automatically — perfect for local development and prototyping
